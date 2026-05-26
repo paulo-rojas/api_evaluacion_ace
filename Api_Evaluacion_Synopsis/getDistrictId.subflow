@@ -12,7 +12,7 @@
       <nodes xmi:type="eflow:FCMSink" xmi:id="OutTerminal.Output_1" location="820,109">
         <translation xmi:type="utility:TranslatableString" key="Output" bundleName="getDistrictId" pluginId="Api_Evaluacion_Synopsis"/>
       </nodes>
-      <nodes xmi:type="ComIbmCompute.msgnode:FCMComposite_1" xmi:id="FCMComposite_1_1" location="421,177" dataSource="PostgreSQL" computeExpression="esql://routine/#getDistrictId_Compute.Main">
+      <nodes xmi:type="ComIbmCompute.msgnode:FCMComposite_1" xmi:id="FCMComposite_1_1" location="421,177" dataSource="PostgreSQL" computeExpression="esql://routine/#getDistrictId_Compute.Main" computeMode="destinationAndMessage">
         <translation xmi:type="utility:ConstantString" string="Compute"/>
       </nodes>
       <nodes xmi:type="ComIbmTryCatch.msgnode:FCMComposite_1" xmi:id="FCMComposite_1_2" location="214,118">

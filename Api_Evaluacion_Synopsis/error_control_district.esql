@@ -4,10 +4,10 @@ CREATE COMPUTE MODULE error_control_district_id
 	CREATE FUNCTION Main() RETURNS BOOLEAN
 	BEGIN
 		
+		SET OutputLocalEnvironment.Destination.HTTP.ReplyStatusCode = 400; -- BAD REQUEST
+		
 		CREATE LASTCHILD OF OutputRoot DOMAIN 'JSON';
 		CREATE FIELD OutputRoot.JSON.Data;
-
-		SET OutputLocalEnvironment.Destination.HTTP.ReplyStatusCode = 400; -- BAD REQUEST
 		SET OutputRoot.JSON.Data.error.codigo = 400;
 		SET OutputRoot.JSON.Data.error.descripcion = 'El valor ingresado no es un ID válido';
 		RETURN TRUE;

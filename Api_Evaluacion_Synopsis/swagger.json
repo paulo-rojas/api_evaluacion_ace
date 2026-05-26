@@ -62,6 +62,27 @@
           "type" : "string"
         } ]
       }
+    },
+    "/clientes/{clientId}" : {
+      "get" : {
+        "operationId" : "getClientId",
+        "responses" : {
+          "200" : {
+            "description" : "The operation was successful.",
+            "schema" : {
+              "type" : "integer"
+            }
+          }
+        },
+        "produces" : [ "application/json" ],
+        "description" : "Retrieve clientId",
+        "parameters" : [ {
+          "required" : true,
+          "name" : "clientId",
+          "in" : "path",
+          "type" : "string"
+        } ]
+      }
     }
   },
   "basePath" : "/api_evaluacion_synopsis/v1",

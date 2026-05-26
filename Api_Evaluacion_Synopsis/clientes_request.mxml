@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?><MessageAssembly iib:parser="GENERICROOT" xmlns:iib="http://com.ibm.iib/lt/1.0">
+    <version xmlns:iib="http://com.ibm.iib/lt/1.0" iib:valueType="INTEGER">1</version>
+    <checkpoint>
+        <messageId xmlns:iib="http://com.ibm.iib/lt/1.0" iib:valueType="CHARACTER">0000780C-6A150F96-00000001</messageId>
+        <propagationCount xmlns:iib="http://com.ibm.iib/lt/1.0" iib:valueType="INTEGER">3</propagationCount>
+        <nodeCallDepth xmlns:iib="http://com.ibm.iib/lt/1.0" iib:valueType="INTEGER">4</nodeCallDepth>
+        <timestamp xmlns:iib="http://com.ibm.iib/lt/1.0" iib:valueType="TIMESTAMP">2026-05-26 03:12:22.596001</timestamp>
+        <source>
+            <name xmlns:iib="http://com.ibm.iib/lt/1.0" iib:valueType="CHARACTER">getClientId (Implementation).getClientId#InTerminal.Input_1</name>
+            <identifier xmlns:iib="http://com.ibm.iib/lt/1.0" iib:valueType="CHARACTER">gen.Api_Evaluacion_Synopsis#FCMComposite_1_5.getClientId#InTerminal.Input_1</identifier>
+            <type xmlns:iib="http://com.ibm.iib/lt/1.0" iib:valueType="CHARACTER">InputNode</type>
+            <terminal xmlns:iib="http://com.ibm.iib/lt/1.0" iib:valueType="CHARACTER">out</terminal>
+            <nodePath>
+                <application xmlns:iib="http://com.ibm.iib/lt/1.0" iib:valueType="CHARACTER">Api_Evaluacion_Synopsis</application>
+                <messageFlow xmlns:iib="http://com.ibm.iib/lt/1.0" iib:valueType="CHARACTER">gen.Api_Evaluacion_Synopsis</messageFlow>
+                <subflow>
+                    <index xmlns:iib="http://com.ibm.iib/lt/1.0" iib:valueType="INTEGER">0</index>
+                    <name xmlns:iib="http://com.ibm.iib/lt/1.0" iib:valueType="CHARACTER">getClientId (Implementation)</name>
+                </subflow>
+                <node xmlns:iib="http://com.ibm.iib/lt/1.0" iib:valueType="CHARACTER">getClientId (Implementation).getClientId#InTerminal.Input_1</node>
+            </nodePath>
+            <inputNode xmlns:iib="http://com.ibm.iib/lt/1.0" iib:valueType="BOOLEAN">FALSE</inputNode>
+        </source>
+        <target>
+            <name xmlns:iib="http://com.ibm.iib/lt/1.0" iib:valueType="CHARACTER">getClientId (Implementation).Trace</name>
+            <identifier xmlns:iib="http://com.ibm.iib/lt/1.0" iib:valueType="CHARACTER">gen.Api_Evaluacion_Synopsis#FCMComposite_1_5.getClientId#FCMComposite_1_2</identifier>
+            <type xmlns:iib="http://com.ibm.iib/lt/1.0" iib:valueType="CHARACTER">ComIbmTraceNode</type>
+            <terminal xmlns:iib="http://com.ibm.iib/lt/1.0" iib:valueType="CHARACTER">in</terminal>
+            <nodePath>
+                <application xmlns:iib="http://com.ibm.iib/lt/1.0" iib:valueType="CHARACTER">Api_Evaluacion_Synopsis</application>
+                <messageFlow xmlns:iib="http://com.ibm.iib/lt/1.0" iib:valueType="CHARACTER">gen.Api_Evaluacion_Synopsis</messageFlow>
+                <subflow>
+                    <index xmlns:iib="http://com.ibm.iib/lt/1.0" iib:valueType="INTEGER">0</index>
+                    <name xmlns:iib="http://com.ibm.iib/lt/1.0" iib:valueType="CHARACTER">getClientId (Implementation)</name>
+                </subflow>
+                <node xmlns:iib="http://com.ibm.iib/lt/1.0" iib:valueType="CHARACTER">getClientId (Implementation).Trace</node>
+            </nodePath>
+        </target>
+    </checkpoint>
+    <environment/>
+    <localEnvironment xmlns:iib="http://com.ibm.iib/lt/1.0" iib:parser="MQROOT">
+        <WrittenDestination>
+            <Label>
+                <label iib:valueType="CHARACTER">getClientId</label>
+            </Label>
+        </WrittenDestination>
+        <Destination>
+            <HTTP>
+                <RequestIdentifier iib:valueType="BLOB">45564854000000000f00000043e444625833000000000000</RequestIdentifier>
+            </HTTP>
+            <RouterList/>
+        </Destination>
+        <HTTP>
+            <Input>
+                <Path>
+                    <Segment iib:valueType="CHARACTER">api_evaluacion_synopsis</Segment>
+                    <Segment iib:valueType="CHARACTER">v1</Segment>
+                    <Segment iib:valueType="CHARACTER">clientes</Segment>
+                    <Segment iib:valueType="CHARACTER">123</Segment>
+                </Path>
+            </Input>
+        </HTTP>
+        <REST>
+            <Input>
+                <Method iib:valueType="CHARACTER">GET</Method>
+                <Operation iib:valueType="CHARACTER">getClientId</Operation>
+                <Path iib:valueType="CHARACTER">/api_evaluacion_synopsis/v1/clientes/123</Path>
+                <URI iib:valueType="CHARACTER">http://localhost:7800/api_evaluacion_synopsis/v1/clientes/123</URI>
+                <Parameters>
+                    <clientId iib:valueType="CHARACTER">123</clientId>
+                </Parameters>
+            </Input>
+        </REST>
+    </localEnvironment>
+    <exceptionList/>
+    <message xmlns:iib="http://com.ibm.iib/lt/1.0" iib:parser="WSRoot">
+        <Properties iib:parser="WSPROPERTYPARSER">
+            <MessageSet iib:elementType="0x03000000" iib:valueType="CHARACTER"/>
+            <MessageType iib:elementType="0x03000000" iib:valueType="CHARACTER"/>
+            <MessageFormat iib:elementType="0x03000000" iib:valueType="CHARACTER"/>
+            <Encoding iib:valueType="INTEGER">546</Encoding>
+            <CodedCharSetId iib:valueType="INTEGER">1208</CodedCharSetId>
+            <Transactional iib:valueType="BOOLEAN">FALSE</Transactional>
+            <Persistence iib:valueType="BOOLEAN">FALSE</Persistence>
+            <CreationTime iib:valueType="GMTTIMESTAMP">2026-05-26 03:12:22.596001</CreationTime>
+            <ExpirationTime iib:valueType="INTEGER">-1</ExpirationTime>
+            <Priority iib:valueType="INTEGER">0</Priority>
+            <ReplyIdentifier iib:valueType="BLOB">000000000000000000000000000000000000000000000000</ReplyIdentifier>
+            <ReplyProtocol iib:valueType="CHARACTER">SOAP-HTTP</ReplyProtocol>
+            <Topic iib:elementType="0x03000000"/>
+            <ContentType iib:elementType="0x03000000" iib:valueType="CHARACTER"/>
+            <IdentitySourceType iib:elementType="0x03000000" iib:valueType="CHARACTER"/>
+            <IdentitySourceToken iib:elementType="0x03000000" iib:valueType="CHARACTER"/>
+            <IdentitySourcePassword iib:elementType="0x03000000" iib:valueType="CHARACTER"/>
+            <IdentitySourceIssuedBy iib:elementType="0x03000000" iib:valueType="CHARACTER"/>
+            <IdentityMappedType iib:elementType="0x03000000" iib:valueType="CHARACTER"/>
+            <IdentityMappedToken iib:elementType="0x03000000" iib:valueType="CHARACTER"/>
+            <IdentityMappedPassword iib:elementType="0x03000000" iib:valueType="CHARACTER"/>
+            <IdentityMappedIssuedBy iib:elementType="0x03000000" iib:valueType="CHARACTER"/>
+        </Properties>
+        <HTTPInputHeader iib:parser="WSINPHDR">
+            <Host iib:valueType="CHARACTER">localhost:7800</Host>
+            <User-Agent iib:valueType="CHARACTER">insomnia/12.6.0</User-Agent>
+            <Accept iib:valueType="CHARACTER">*/*</Accept>
+            <X-Original-HTTP-Command iib:valueType="CHARACTER">GET http://localhost:7800/api_evaluacion_synopsis/v1/clientes/123 HTTP/1.1</X-Original-HTTP-Command>
+            <X-Server-Name iib:valueType="CHARACTER">localhost</X-Server-Name>
+            <X-Server-Port iib:valueType="CHARACTER">7800</X-Server-Port>
+            <X-Remote-Addr iib:valueType="CHARACTER">127.0.0.1</X-Remote-Addr>
+            <X-Remote-Host iib:valueType="CHARACTER">localhost</X-Remote-Host>
+            <X-Scheme iib:valueType="CHARACTER">http</X-Scheme>
+        </HTTPInputHeader>
+    </message>
+</MessageAssembly>

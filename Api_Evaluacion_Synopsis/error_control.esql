@@ -9,8 +9,6 @@ CREATE COMPUTE MODULE error_control
 		IF InputLocalEnvironment.WrittenDestination.HTTP.StatusCode = 404 THEN
 			SET OutputLocalEnvironment.Destination.HTTP.ReplyStatusCode = 404;
 			SET OutputRoot.JSON.Data.descripcion = 'La ruta especificada no fue encontrada';
-		END IF;
-
-		RETURN TRUE;
+		END IF;		
 	END;
 END MODULE;

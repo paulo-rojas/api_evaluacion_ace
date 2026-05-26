@@ -1,0 +1,54 @@
+CREATE COMPUTE MODULE getClientId_Compute
+	CREATE FUNCTION Main() RETURNS BOOLEAN
+	BEGIN
+
+		DECLARE refClientId REFERENCE TO InputLocalEnvironment.HTTP.Input.Path.Segment[4];
+
+		SET Environment.Variables.ClientId = refClientId;
+
+		CREATE LASTCHILD OF OutputRoot DOMAIN 'JSON';
+		CREATE FIELD OutputRoot.JSON.Data;
+		DECLARE refOutput REFERENCE TO OutputRoot.JSON.Data;
+
+
+		DECLARE clientId INTEGER CAST(refClientId AS INTEGER);
+
+		SET Environment.Variables.cliente[] = PASSTHRU(
+		'SELECT
+		c.id AS id,
+		c.first_names AS nombres,
+		c.paternal_last_name AS apellido_paterno,
+		c.maternal_last_name AS apellido_materno,
+		a.street AS calle,
+		d.name AS distrito,
+		p.name AS provincia,
+		dep.name AS departamento
+		FROM clients c
+		INNER JOIN addresses a ON a.client_id = c.id
+		LEFT JOIN districts d ON a.district_id = d.id
+		LEFT JOIN provinces p ON a.province_id = p.id
+		LEFT JOIN departments dep ON a.department_id = dep.id
+		WHERE c.id = ?',
+		clientId
+		);
+
+		DECLARE inClient REFERENCE TO Environment.Variables.cliente[1];
+		
+		IF LASTMOVE(inClient) THEN
+			SET OutputRoot.JSON.Data.id = inClient.id;
+			SET OutputRoot.JSON.Data.nombres = inClient.nombres;
+			SET OutputRoot.JSON.Data.apellido_paterno = inClient.apellido_paterno;
+			SET OutputRoot.JSON.Data.apellido_materno = inClient.apellido_materno;
+			SET OutputRoot.JSON.Data.direccion.calle = inClient.calle;
+			SET OutputRoot.JSON.Data.direccion.distrito = inClient.distrito;
+			SET OutputRoot.JSON.Data.direccion.provincia = inClient.provincia;
+			SET OutputRoot.JSON.Data.direccion.departamento = inClient.departamento;
+		ELSE
+			SET OutputLocalEnvironment.Destination.HTTP.ReplyStatusCode = 404;
+			SET OutputRoot.JSON.Data.error.codigo = 404;
+			SET OutputRoot.JSON.Data.error.descripcion = 'El cliente con id = ' || CAST(clientId AS CHARACTER) || ' no fue encontrado';
+		END IF;
+		RETURN TRUE;
+	END;
+
+END MODULE;
