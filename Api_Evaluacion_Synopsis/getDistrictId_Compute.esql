@@ -1,0 +1,39 @@
+CREATE COMPUTE MODULE getDistrictId_Compute
+	CREATE FUNCTION Main() RETURNS BOOLEAN
+	BEGIN
+		DECLARE districtId INTEGER;
+
+		SET districtId = CAST(InputLocalEnvironment.REST.Input.Parameters.districtId AS INTEGER);
+
+		CREATE LASTCHILD OF OutputRoot DOMAIN 'JSON';
+		CREATE FIELD OutputRoot.JSON.Data;
+
+		SET Environment.Variables.distrito[] = PASSTHRU(
+			'SELECT 
+				d.id AS id,
+				d.name AS nombre,
+				p.name AS provincia,
+				dep.name AS departamento
+			FROM districts d
+			INNER JOIN provinces p ON d.province_id = p.id
+			INNER JOIN departments dep ON d.department_id = dep.id
+			WHERE d.id = ?',
+			districtId
+		);
+
+		DECLARE inDistrito REFERENCE TO Environment.Variables.distrito[1];
+
+		IF LASTMOVE(inDistrito) THEN
+			SET OutputRoot.JSON.Data.id = inDistrito.id;
+			SET OutputRoot.JSON.Data.nombre = inDistrito.nombre;
+			SET OutputRoot.JSON.Data.provincia = inDistrito.provincia;
+			SET OutputRoot.JSON.Data.departamento = inDistrito.departamento;
+		ELSE
+			SET OutputLocalEnvironment.Destination.HTTP.ReplyStatusCode = 404;
+			SET OutputRoot.JSON.Data.error.codigo = 404;
+			SET OutputRoot.JSON.Data.error.descripcion = 'El distrito con id = ' || CAST(districtId AS CHARACTER) || ' no fue encontrado';
+		END IF;
+
+		RETURN TRUE;
+	END;
+END MODULE;

@@ -1,0 +1,87 @@
+{
+  "swagger" : "2.0",
+  "info" : {
+    "title" : "Api_Evaluacion_Synopsis",
+    "version" : "1.0.0",
+    "description" : "Api_Evaluacion_Synopsis"
+  },
+  "paths" : {
+    "/lanzamientos/pasado" : {
+      "get" : {
+        "operationId" : "getLanzamientosPasado",
+        "responses" : {
+          "200" : {
+            "description" : "The operation was successful.",
+            "schema" : {
+              "type" : "string"
+            }
+          }
+        },
+        "produces" : [ "application/json" ],
+        "description" : "Retrieve pasado"
+      }
+    },
+    "/ubigeo/distritos" : {
+      "get" : {
+        "operationId" : "getDistritos",
+        "responses" : {
+          "200" : {
+            "description" : "The operation was successful.",
+            "schema" : {
+              "type" : "string"
+            }
+          }
+        },
+        "produces" : [ "application/json" ],
+        "description" : "Retrieve distritos",
+        "parameters" : [ {
+          "name" : "limit",
+          "in" : "query",
+          "type" : "integer",
+          "required" : false
+        } ]
+      }
+    },
+    "/ubigeo/distritos/{districtId}" : {
+      "get" : {
+        "operationId" : "getDistrictId",
+        "responses" : {
+          "200" : {
+            "description" : "The operation was successful.",
+            "schema" : {
+              "$ref" : "#/definitions/DistrictResponse"
+            }
+          }
+        },
+        "produces" : [ "application/json" ],
+        "description" : "Retrieve districtId",
+        "parameters" : [ {
+          "required" : true,
+          "name" : "districtId",
+          "in" : "path",
+          "type" : "string"
+        } ]
+      }
+    }
+  },
+  "basePath" : "/api_evaluacion_synopsis/v1",
+  "definitions" : {
+    "DistrictResponse" : {
+      "type" : "object",
+      "properties" : {
+        "id" : {
+          "type" : "integer"
+        },
+        "nombre" : {
+          "type" : "string"
+        },
+        "provincia" : {
+          "type" : "string"
+        },
+        "departamento" : {
+          "type" : "string"
+        }
+      }
+    }
+  }
+}

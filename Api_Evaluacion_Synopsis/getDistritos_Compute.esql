@@ -1,0 +1,60 @@
+CREATE COMPUTE MODULE getDistritos_Compute
+	CREATE FUNCTION Main() RETURNS BOOLEAN
+	BEGIN
+		CREATE LASTCHILD OF OutputRoot DOMAIN 'JSON';
+		CREATE FIELD OutputRoot.JSON.Data;
+
+		CREATE FIELD OutputRoot.JSON.Data.(JSON.Array)distritos;
+		DECLARE outDistritos REFERENCE TO OutputRoot.JSON.Data.distritos;
+		DECLARE outDistrito REFERENCE TO outDistritos;
+
+		DECLARE refLimite REFERENCE TO InputLocalEnvironment.HTTP.Input;
+
+		DECLARE limit INTEGER;
+
+		IF EXISTS(refLimite.QueryString.limit[]) THEN
+			SET limit = CAST(refLimite.QueryString.limit AS INTEGER);
+
+			SET Environment.Variables.distritos[] = PASSTHRU(
+			'SELECT
+			d.id AS id,
+			d.name AS nombre,
+			p.name AS provincia,
+			dep.name AS departamento
+			FROM districts d
+			INNER JOIN provinces p ON d.province_id = p.id
+			INNER JOIN departments dep ON d.department_id = dep.id
+			ORDER BY dep.name, p.name, d.name
+			LIMIT ?',
+			limit
+			);
+		ELSE
+			SET Environment.Variables.distritos[] = PASSTHRU(
+			'SELECT
+			d.id AS id,
+			d.name AS nombre,
+			p.name AS provincia,
+			dep.name AS departamento
+			FROM districts d
+			INNER JOIN provinces p ON d.province_id = p.id
+			INNER JOIN departments dep ON d.department_id = dep.id
+			ORDER BY dep.name, p.name, d.name'
+			);
+		END IF;
+
+		DECLARE inDistrito REFERENCE TO Environment.Variables.distritos[1];
+
+		WHILE LASTMOVE(inDistrito) DO
+			CREATE LASTCHILD OF outDistritos AS outDistrito IDENTITY(JSON.Object);
+
+			SET outDistrito.id = inDistrito.id;
+			SET outDistrito.nombre = inDistrito.nombre;
+			SET outDistrito.provincia = inDistrito.provincia;
+			SET outDistrito.departamento = inDistrito.departamento;
+
+			MOVE inDistrito NEXTSIBLING;
+		END WHILE;
+
+		RETURN TRUE;
+	END;
+END MODULE;

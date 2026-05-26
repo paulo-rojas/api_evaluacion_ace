@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<policies>
+  <policy policyType="JDBCProviders" policyName="PostgreSQL" policyTemplate="DB2_91_Windows">
+    <databaseName>ubigeo_peru</databaseName>
+    <databaseType>PostgreSQL</databaseType>
+    <databaseVersion>16</databaseVersion>
+    <type4DriverClassName>org.postgresql.Driver</type4DriverClassName>
+    <type4DatasourceClassName>org.postgresql.xa.PGXADataSource</type4DatasourceClassName>
+    <connectionUrlFormat>jdbc:postgresql://[serverName]:[portNumber]/[databaseName]</connectionUrlFormat>
+    <connectionUrlFormatAttr1></connectionUrlFormatAttr1>
+    <connectionUrlFormatAttr2></connectionUrlFormatAttr2>
+    <connectionUrlFormatAttr3></connectionUrlFormatAttr3>
+    <connectionUrlFormatAttr4></connectionUrlFormatAttr4>
+    <connectionUrlFormatAttr5></connectionUrlFormatAttr5>
+    <serverName>localhost</serverName>
+    <portNumber>5432</portNumber>
+    <jarsURL>C:\Users\paulo\IBM\ACET12\drivers</jarsURL>
+    <databaseSchemaNames>public</databaseSchemaNames>
+    <description>PostgreSQL local Docker</description>
+    <maxConnectionPoolSize>0</maxConnectionPoolSize>
+    <securityIdentity>postgres@localhost</securityIdentity>
+    <environmentParms></environmentParms>
+    <jdbcProviderXASupport>true</jdbcProviderXASupport>
+    <useDeployedJars>false</useDeployedJars>
+  </policy>
+</policies>

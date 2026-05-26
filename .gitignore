@@ -1,0 +1,27 @@
+# ACE generated / local
+*.bar
+*.bak
+*.log
+*.trace
+*.zip
+.classpath
+.project
+.settings/
+
+# Workspace / server runtime
+.metadata/
+TEST_SERVER2/
+server.conf.yaml
+overrides/
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# Drivers locales
+drivers/
+*.jar
+
+# Credenciales
+*.secret
+*.credentials

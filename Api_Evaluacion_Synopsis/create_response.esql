@@ -1,0 +1,66 @@
+CREATE COMPUTE MODULE create_response
+	CREATE FUNCTION Main() RETURNS BOOLEAN
+	BEGIN
+
+		DECLARE refInputItems REFERENCE TO InputRoot.JSON.Data.Item[1];
+
+		CREATE LASTCHILD OF OutputRoot DOMAIN 'JSON';
+		CREATE FIELD OutputRoot.JSON.Data IDENTITY (JSON.Array)Data;
+		DECLARE refOutputItems REFERENCE TO OutputRoot.JSON.Data;
+		DECLARE refOutputItem REFERENCE TO refInputItems;
+
+		WHILE LASTMOVE(refInputItems) DO
+
+			CREATE LASTCHILD OF refOutputItems AS refOutputItem NAME 'Item';
+
+			IF EXISTS(refInputItems._id[]) THEN
+				SET refOutputItem.vuelo_id = refInputItems._id;
+			END IF;
+
+			SET refOutputItem.vuelo_numero = refInputItems.flight_number;	
+			--- ID's de misiones --
+			CREATE FIELD refOutputItem.(JSON.Array)misiones_id;
+
+			DECLARE refAux REFERENCE TO refInputItems.mission_id.Item[1];
+
+			WHILE LASTMOVE(refAux) DO
+				CREATE LASTCHILD OF refOutputItem.misiones_id TYPE NameValue NAME 'Item'VALUE FIELDVALUE(refAux);
+
+				MOVE refAux NEXTSIBLING NAME 'Item';
+			END WHILE;
+			--
+			
+			SET refOutputItem.lanzamiento.fecha.anio 	= refInputItems.launch_year;
+			SET refOutputItem.lanzamiento.fecha.utc		= refInputItems.launch_date_utc;
+			SET refOutputItem.lanzamiento.fecha.unix 	= refInputItems.launch_date_unix;
+			SET refOutputItem.lanzamiento.fecha.local 	= refInputItems.launch_date_local;
+			
+			---
+			SET refOutputItem.cohete.id = refInputItems.rocket.rocket_id;
+			SET refOutputItem.cohete.nombre = refInputItems.rocket.rocket_name;
+			SET refOutputItem.cohete.tipo = refInputItems.rocket.rocket_type;
+			
+			--
+			
+			SET refOutputItem.sitio_lanzamiento.id 				= refInputItems.launch_site.site_id;
+			SET refOutputItem.sitio_lanzamiento.nombre 			= refInputItems.launch_site.site_name;
+			SET refOutputItem.sitio_lanzamiento.nombre_largo 	= refInputItems.launch_site.site_name_long;
+			
+			--
+			
+			SET refOutputItem.lanzamiento_exitoso = refInputItems.launch_success;
+			
+			--
+			
+			SET refOutputItem.enlaces.link_articulo = refInputItems.links.article_link;
+			SET refOutputItem.enlaces.wikipedia 	= refInputItems.links.wikipedia;
+			SET refOutputItem.enlaces.link_video 	= refInputItems.links.video_link;
+
+			MOVE refInputItems NEXTSIBLING NAME 'Item';
+
+		END WHILE;
+
+
+		RETURN TRUE;
+	END;
+END MODULE;

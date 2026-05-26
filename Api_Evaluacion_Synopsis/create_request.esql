@@ -1,0 +1,41 @@
+CREATE COMPUTE MODULE create_request
+	CREATE FUNCTION Main() RETURNS BOOLEAN
+	BEGIN
+
+		DECLARE inputRef REFERENCE TO InputLocalEnvironment.HTTP.Input.QueryString;
+
+		DECLARE url CHARACTER 'https://api.spacexdata.com/v3/launches/past';
+
+		DECLARE params ROW;
+		DECLARE indexParam INTEGER 1;
+
+		IF EXISTS(inputRef.limit[]) THEN
+			SET params.Param[indexParam] = 'limit=' || CAST(inputRef.limit AS CHARACTER);
+			SET indexParam = indexParam + 1;
+		END IF;
+
+		IF EXISTS(inputRef.id[]) THEN
+			IF LOWER(CAST(inputRef.id AS CHARACTER)) = 'true' THEN
+				SET params.Param[indexParam] = 'id=true';
+				SET indexParam = indexParam + 1;
+			END IF;
+		END IF;
+
+		DECLARE paramRef REFERENCE TO params.Param[1];
+		DECLARE separator CHARACTER '?';
+
+		WHILE LASTMOVE(paramRef) DO
+
+			SET url = url || separator || CAST(FIELDVALUE(paramRef) AS CHARACTER);
+			SET separator = '&';
+			MOVE paramRef NEXTSIBLING;
+
+		END WHILE;
+
+		SET OutputLocalEnvironment.Destination.HTTP.Method = 'GET';
+		SET OutputLocalEnvironment.Destination.HTTP.RequestURL = url;
+
+		RETURN TRUE;
+	END;
+
+END MODULE;
